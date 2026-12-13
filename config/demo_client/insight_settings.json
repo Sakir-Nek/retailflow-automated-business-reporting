@@ -1,0 +1,8 @@
+{
+    "significant_wow_change_percentage": 10,
+    "significant_trend_movement_percentage": 10,
+    "minimum_consecutive_weeks": 3,
+    "significant_channel_change_percentage": 15,
+    "significant_discount_rate_change_pp": 1,
+    "significant_return_units_change_percentage": 20
+}

@@ -1,0 +1,58 @@
+# ------------------------------
+# Python environment and cache
+# ------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+.ipynb_checkpoints/
+
+# ------------------------------
+# Local data and databases
+# ------------------------------
+data/raw/
+data/processed/
+database/
+*.duckdb
+*.duckdb.wal
+
+# ------------------------------
+# Generated reports and logs
+# ------------------------------
+reports/
+logs/
+*.log
+
+# ------------------------------
+# Private configuration and credentials
+# ------------------------------
+config/secrets/
+config/demo_client/delivery_settings.json
+.env
+.env.*
+!.env.example
+
+# Credential and token files
+*credentials*.json
+*token*.json
+client_secret*.json
+
+# ------------------------------
+# Temporary files and backups
+# ------------------------------
+*.zip
+*backup*.py
+*_TEST.xlsx
+*_TEST.pdf
+*.tmp
+*.bak
+
+# ------------------------------
+# Operating system files
+# ------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini

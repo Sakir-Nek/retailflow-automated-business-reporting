@@ -1,0 +1,417 @@
+{
+    "description": "Input validation rules for the RetailFlow demo data. Required columns are based on Data_Dictionary.xlsx.",
+    "datasets": {
+        "Product_Master": {
+            "required_columns": [
+                "SKU_ID",
+                "Product_Name",
+                "Brand",
+                "Category",
+                "Subcategory",
+                "Product_Description",
+                "Product_Status",
+                "Launch_Date"
+            ],
+            "not_null_columns": [
+                "Brand",
+                "Product_Name",
+                "SKU_ID"
+            ],
+            "unique_key": [
+                "SKU_ID"
+            ],
+            "allowed_values": {
+                "Subcategory": [
+                    "Bath & Shower",
+                    "Skin Care",
+                    "Hair Care",
+                    "Cosmetics",
+                    "Luxury Beauty"
+                ],
+                "Product_Status": [
+                    "Active",
+                    "Discontinued"
+                ],
+                "Category": [
+                    "Beauty"
+                ]
+            }
+        },
+        "Sales_Transactions": {
+            "required_columns": [
+                "Order_ID",
+                "Order_Line_ID",
+                "Order_Date",
+                "SKU_ID",
+                "Channel",
+                "Order_Quantity",
+                "Delivered_Quantity",
+                "Unit_Selling_Price",
+                "Discount_Amount",
+                "Order_Line_Gross_Value",
+                "Order_Line_Net_Value",
+                "Unit_Purchase_Cost",
+                "Total_Product_Cost",
+                "Order_Status",
+                "Delivery_Date"
+            ],
+            "not_null_columns": [
+                "Order_Line_ID",
+                "SKU_ID"
+            ],
+            "unique_key": [
+                "Order_Line_ID"
+            ],
+            "allowed_values": {
+                "Channel": [
+                    "Amazon",
+                    "Flipkart",
+                    "Meesho",
+                    "Own Website"
+                ],
+                "Order_Status": [
+                    "Pending",
+                    "Partially Delivered",
+                    "Delivered",
+                    "Cancelled"
+                ]
+            }
+        },
+        "Returns": {
+            "required_columns": [
+                "Return_ID",
+                "Order_Line_ID",
+                "Return_Request_Date",
+                "Return_Processed_Date",
+                "Returned_Quantity",
+                "Refund_Value",
+                "Return_Reason",
+                "Stock_Disposition"
+            ],
+            "not_null_columns": [
+                "Order_Line_ID",
+                "Return_ID"
+            ],
+            "unique_key": [
+                "Return_ID"
+            ],
+            "allowed_values": {
+                "Stock_Disposition": [
+                    "Sellable",
+                    "Damaged",
+                    "Defective",
+                    "Expired",
+                    "Quality Hold",
+                    "Other"
+                ]
+            }
+        },
+        "Channel_Selling_Costs": {
+            "required_columns": [
+                "Order_Line_ID",
+                "Order_ID",
+                "Channel",
+                "Marketplace_Commission",
+                "Fulfilment_Cost",
+                "Shipping_Cost",
+                "Payment_Gateway_Fee",
+                "Other_Selling_Cost",
+                "Total_Selling_Cost"
+            ],
+            "not_null_columns": [
+                "Order_Line_ID"
+            ],
+            "unique_key": [
+                "Order_Line_ID"
+            ],
+            "allowed_values": {
+                "Channel": [
+                    "Amazon",
+                    "Flipkart",
+                    "Meesho",
+                    "Own Website"
+                ]
+            }
+        },
+        "Marketing_Costs": {
+            "required_columns": [
+                "Marketing_Cost_ID",
+                "Cost_Date",
+                "Channel",
+                "Campaign_ID",
+                "Campaign_Name",
+                "Marketing_Cost_Type",
+                "Cost_Amount"
+            ],
+            "not_null_columns": [
+                "Marketing_Cost_ID"
+            ],
+            "unique_key": [
+                "Marketing_Cost_ID"
+            ],
+            "allowed_values": {
+                "Channel": [
+                    "Amazon",
+                    "Flipkart",
+                    "Meesho",
+                    "Own Website"
+                ],
+                "Marketing_Cost_Type": [
+                    "Sponsored Ads",
+                    "Social Media Ads",
+                    "Influencer Marketing",
+                    "Search Engine Marketing",
+                    "Other"
+                ]
+            }
+        },
+        "Purchase_Order_Lines": {
+            "required_columns": [
+                "PO_ID",
+                "PO_Line_ID",
+                "PO_Date",
+                "Supplier_ID",
+                "SKU_ID",
+                "Ordered_Quantity",
+                "Unit_Purchase_Cost",
+                "Expected_Delivery_Date",
+                "PO_Status"
+            ],
+            "not_null_columns": [
+                "PO_Line_ID",
+                "SKU_ID",
+                "Supplier_ID"
+            ],
+            "unique_key": [
+                "PO_Line_ID"
+            ],
+            "allowed_values": {
+                "PO_Status": [
+                    "Open",
+                    "Partially Received",
+                    "Closed",
+                    "Cancelled"
+                ]
+            }
+        },
+        "Goods_Receipts": {
+            "required_columns": [
+                "Receipt_ID",
+                "PO_Line_ID",
+                "Batch_ID",
+                "Receipt_Date",
+                "Received_Quantity",
+                "Accepted_Quantity",
+                "Rejected_Quantity",
+                "Rejection_Reason"
+            ],
+            "not_null_columns": [
+                "PO_Line_ID",
+                "Receipt_ID"
+            ],
+            "unique_key": [
+                "Receipt_ID"
+            ],
+            "allowed_values": {}
+        },
+        "Inventory_Movements": {
+            "required_columns": [
+                "Movement_ID",
+                "Movement_Date",
+                "SKU_ID",
+                "Batch_ID",
+                "Movement_Type",
+                "Quantity_Change",
+                "Stock_Condition",
+                "Reference_Type",
+                "Reference_ID",
+                "Movement_Reason"
+            ],
+            "not_null_columns": [
+                "Movement_ID",
+                "SKU_ID"
+            ],
+            "unique_key": [
+                "Movement_ID"
+            ],
+            "allowed_values": {
+                "Movement_Type": [
+                    "Receipt",
+                    "Sale",
+                    "Return",
+                    "Adjustment",
+                    "Write-off"
+                ],
+                "Stock_Condition": [
+                    "Sellable",
+                    "Damaged",
+                    "Defective",
+                    "Expired",
+                    "Quality Hold",
+                    "Other"
+                ],
+                "Reference_Type": [
+                    "Goods Receipt",
+                    "Sales Order Line",
+                    "Customer Return",
+                    "Stock Adjustment"
+                ]
+            }
+        },
+        "Inventory_Snapshots": {
+            "required_columns": [
+                "Snapshot_Date",
+                "SKU_ID",
+                "Batch_ID",
+                "Stock_Condition",
+                "Units",
+                "Unit_Purchase_Cost",
+                "Inventory_Value"
+            ],
+            "not_null_columns": [
+                "Batch_ID",
+                "SKU_ID",
+                "Snapshot_Date",
+                "Stock_Condition"
+            ],
+            "unique_key": [
+                "Snapshot_Date",
+                "SKU_ID",
+                "Batch_ID",
+                "Stock_Condition"
+            ],
+            "allowed_values": {
+                "Stock_Condition": [
+                    "Sellable",
+                    "Damaged",
+                    "Defective",
+                    "Expired",
+                    "Quality Hold",
+                    "Other"
+                ]
+            }
+        },
+        "Replenishment_Settings": {
+            "required_columns": [
+                "SKU_ID",
+                "Supplier_ID",
+                "Supplier_Lead_Time_Days",
+                "Safety_Stock_Units",
+                "Target_Stock_Cover_Days",
+                "Reorder_Level_Units",
+                "Minimum_Order_Quantity",
+                "Setting_Effective_Date"
+            ],
+            "not_null_columns": [
+                "SKU_ID",
+                "Setting_Effective_Date",
+                "Supplier_ID"
+            ],
+            "unique_key": [
+                "SKU_ID",
+                "Setting_Effective_Date"
+            ],
+            "allowed_values": {}
+        },
+        "Supplier_Master": {
+            "required_columns": [
+                "Supplier_ID",
+                "Supplier_Name",
+                "Supplier_Type",
+                "Supplier_Status",
+                "Contact_City"
+            ],
+            "not_null_columns": [
+                "Contact_City",
+                "Supplier_ID",
+                "Supplier_Name"
+            ],
+            "unique_key": [
+                "Supplier_ID"
+            ],
+            "allowed_values": {
+                "Supplier_Type": [
+                    "Manufacturer",
+                    "Distributor",
+                    "Wholesaler"
+                ],
+                "Supplier_Status": [
+                    "Active",
+                    "Inactive"
+                ]
+            }
+        }
+    },
+    "foreign_keys": [
+        {
+            "table": "Sales_Transactions",
+            "column": "SKU_ID",
+            "reference_table": "Product_Master",
+            "reference_column": "SKU_ID"
+        },
+        {
+            "table": "Returns",
+            "column": "Order_Line_ID",
+            "reference_table": "Sales_Transactions",
+            "reference_column": "Order_Line_ID"
+        },
+        {
+            "table": "Channel_Selling_Costs",
+            "column": "Order_Line_ID",
+            "reference_table": "Sales_Transactions",
+            "reference_column": "Order_Line_ID"
+        },
+        {
+            "table": "Purchase_Order_Lines",
+            "column": "Supplier_ID",
+            "reference_table": "Supplier_Master",
+            "reference_column": "Supplier_ID"
+        },
+        {
+            "table": "Purchase_Order_Lines",
+            "column": "SKU_ID",
+            "reference_table": "Product_Master",
+            "reference_column": "SKU_ID"
+        },
+        {
+            "table": "Goods_Receipts",
+            "column": "PO_Line_ID",
+            "reference_table": "Purchase_Order_Lines",
+            "reference_column": "PO_Line_ID"
+        },
+        {
+            "table": "Inventory_Movements",
+            "column": "SKU_ID",
+            "reference_table": "Product_Master",
+            "reference_column": "SKU_ID"
+        },
+        {
+            "table": "Inventory_Snapshots",
+            "column": "SKU_ID",
+            "reference_table": "Product_Master",
+            "reference_column": "SKU_ID"
+        },
+        {
+            "table": "Replenishment_Settings",
+            "column": "SKU_ID",
+            "reference_table": "Product_Master",
+            "reference_column": "SKU_ID"
+        },
+        {
+            "table": "Replenishment_Settings",
+            "column": "Supplier_ID",
+            "reference_table": "Supplier_Master",
+            "reference_column": "Supplier_ID"
+        },
+        {
+            "table": "Inventory_Snapshots",
+            "column": "Batch_ID",
+            "reference_table": "Goods_Receipts",
+            "reference_column": "Batch_ID",
+            "ignore_prefixes": [
+                "OPEN-",
+                "RET-"
+            ]
+        }
+    ]
+}

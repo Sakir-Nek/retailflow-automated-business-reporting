@@ -1,0 +1,20 @@
+{
+    "required_files": [
+        "Product_Master.csv",
+        "Sales_Transactions.csv",
+        "Returns.csv",
+        "Channel_Selling_Costs.csv",
+        "Marketing_Costs.csv",
+        "Purchase_Order_Lines.csv",
+        "Goods_Receipts.csv",
+        "Inventory_Movements.csv",
+        "Inventory_Snapshots.csv",
+        "Replenishment_Settings.csv",
+        "Supplier_Master.csv"
+    ],
+    "type_conversion_rules": {
+        "Inventory_Snapshots": {
+            "Units": "BIGINT"
+        }
+    }
+}
