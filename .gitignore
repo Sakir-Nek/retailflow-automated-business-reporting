@@ -56,3 +56,14 @@ client_secret*.json
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Internal documentation
+docs/RetailFlow_Internal_Technical_and_Maintenance_Guide.docx
+
+# Notebooks
+notebooks/
+
+# Validation patches and backups
+RetailFlow_Validation_Fix/
+RetailFlow_Validation_Patch/
+src/retailflow/reporting_complete.py
